@@ -1,0 +1,54 @@
+/* Өнгө: --br нь ББСБ бүрийн брэнд өнгө (тохиргооноос). Бусад нь тогтмол. */
+:root{color-scheme:light dark;
+  --br:#0f766e;--gold:#ffb648;
+  --bg:light-dark(#f4f6f8,#0b1218);--card:light-dark(#fff,#131c24);
+  --ink:light-dark(#0b1324,#eef3f6);--mut:light-dark(#647083,#93a3b3);
+  --line:light-dark(#e6eaf0,#22303c);--soft:light-dark(#eef2f5,#1a2530);
+  --red:#e5483b;--redbg:light-dark(#fdecea,#3a1714);--amb:light-dark(#fff3db,#3a2c10);--ambtx:light-dark(#7a4b00,#ffcf7a);
+  --tint:color-mix(in srgb,var(--br) 12%,var(--card));--sh:0 1px 2px #0b13240d,0 8px 24px #0b132412}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;max-width:520px;margin-inline:auto;min-height:100vh}
+h2{font-size:26px;line-height:1.15;margin:0;font-weight:800;letter-spacing:-.02em}
+.bar{background:var(--br);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 26px;display:flex;align-items:center;gap:12px;border-radius:0 0 26px 26px;position:sticky;top:0;z-index:2}
+.logo{width:40px;height:40px;flex:none;border-radius:12px}.logo .m{fill:var(--br)}
+.bar b{display:block;font-size:18px;font-weight:800;line-height:1.2}.bar small{display:block;opacity:.8;font-size:13px}
+main{padding:20px 16px 72px;display:flex;flex-direction:column;gap:14px}
+label{font-size:13px;font-weight:700;display:block;color:var(--mut)}
+input,select{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600;margin-top:6px;transition:border-color .15s}
+input:focus,select:focus{border-color:var(--br);outline:none}
+input[type=range]{border:0;padding:0;min-height:36px;background:none;accent-color:var(--br)}
+input[type=checkbox]{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--br)}
+input[type=file]{padding:12px;font-size:14px;font-weight:500}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:52px;padding:0 18px;cursor:pointer;width:100%;transition:transform .1s,opacity .15s}
+button:active{transform:scale(.98)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--br);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--br) 35%,transparent)}
+.sec{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.ghost{background:none;color:var(--mut);min-height:44px}
+.note{font-size:14px;color:var(--mut);margin:0}
+.err{background:var(--redbg);color:var(--red);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600}
+.ok{background:var(--tint);color:var(--br);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700}
+.card{background:var(--card);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh)}
+.hero{background:var(--br);color:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 30px color-mix(in srgb,var(--br) 35%,transparent);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#ffffff14}
+.hero small{opacity:.8;font-size:13px;font-weight:600}.hero .amt{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.hero .pri{background:#fff;color:var(--br);box-shadow:none}
+.prog{height:8px;border-radius:8px;background:#ffffff33;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);border-radius:8px}
+.big{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.row:last-child{border:0}.row span{color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{width:auto;flex:1;min-width:64px;min-height:46px;padding:0 8px;white-space:nowrap;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--br);border-color:var(--br);color:#fff}
+.chk{display:flex;gap:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px}
+.s-pending{background:var(--amb);color:var(--ambtx)}.s-active{background:var(--tint);color:var(--br)}.s-declined{background:var(--redbg);color:var(--red)}.s-closed{background:var(--soft);color:var(--mut)}
+.hero .pill{background:#ffffff26;color:#fff}
+.contract{white-space:pre-wrap;font-size:14px;max-height:280px;overflow:auto;background:var(--soft);border-radius:16px;padding:14px;line-height:1.6}
+details summary{cursor:pointer;font-weight:700;font-size:14px;padding:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:700;font-size:12px}
+.late{color:var(--red);font-weight:700}.done{color:var(--br);font-weight:800}
+.qr{display:block;margin:0 auto;width:230px;height:230px;border-radius:18px;background:#fff;padding:8px}
+.mockqr{display:grid;place-items:center;width:230px;height:230px;margin:0 auto;border:2px dashed var(--line);border-radius:18px;text-align:center;font-size:14px;color:var(--mut);padding:16px;background:var(--card)}
+.banks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.banks a{font-size:12px;font-weight:700;text-align:center;color:var(--ink);text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 4px}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:5px;background:var(--line)}.steps i.on{background:var(--br)}
+#toast{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:700;max-width:90vw;box-shadow:var(--sh)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
