@@ -35,7 +35,7 @@ ADMIN_EMAIL=admin@demo.mn ADMIN_PASSWORD='урт-нууц-үг' npm test
 
 1. Энэ хавтсыг GitHub repo болгон оруулна.
 2. Render → New → Blueprint → repo-гоо сонгоно. `render.yaml` сервер, өгөгдлийн санг үүсгэнэ.
-3. Render Shell дээр `npm run seed`-ийг дээрх SEED_ утгуудтай ажиллуулж эхний ББСБ-ээ үүсгэнэ.
+3. Render → zeel-app → Environment хэсэгт `SEED_SLUG`, `SEED_NAME`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` (10+ тэмдэгт) нэмж хадгална. Сервер дахин асахдаа эхний ББСБ, админыг автоматаар үүсгэнэ.
 
 ## Жинхэнэ хэрэглэгчтэй ажиллахаас өмнө заавал
 

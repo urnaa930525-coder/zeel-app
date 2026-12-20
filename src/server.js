@@ -405,7 +405,18 @@ app.use((err, req, res, next) => {
 });
 
 const port = Number(process.env.PORT || 3000);
-migrate().then(() => app.listen(port, () => console.log(`Сервер ${port} порт дээр ажиллаж байна`)))
+// Render-ийн Environment хуудсанд SEED_* утгуудыг тохируулбал эхний ББСБ, админ автоматаар үүснэ.
+async function autoSeed() {
+  const { SEED_SLUG: slug, SEED_NAME: name, SEED_ADMIN_EMAIL: em, SEED_ADMIN_PASSWORD: pw } = process.env;
+  if (!slug || !em || !pw) return;
+  if (!/^[a-z0-9-]{3,40}$/.test(slug) || pw.length < 10) return console.warn('SEED_* утга буруу: slug латин жижиг үсэг, нууц үг 10+ тэмдэгт');
+  const t = await q('INSERT INTO tenants (slug, name) VALUES ($1,$2) ON CONFLICT (slug) DO UPDATE SET slug=EXCLUDED.slug RETURNING id', [slug, name || slug]);
+  await q(`INSERT INTO admins (tenant_id, email, name, password_hash) VALUES ($1,$2,'Админ',$3)
+    ON CONFLICT (tenant_id, email) DO UPDATE SET password_hash=EXCLUDED.password_hash`, [t.rows[0].id, em.toLowerCase(), await bcrypt.hash(pw, 12)]);
+  console.log(`Seed: /t/${slug}/ ба админ бэлэн`);
+}
+
+migrate().then(autoSeed).then(() => app.listen(port, () => console.log(`Сервер ${port} порт дээр ажиллаж байна`)))
   .catch((e) => { console.error('Migration алдаа:', e); process.exit(1); });
 
 module.exports = app;
